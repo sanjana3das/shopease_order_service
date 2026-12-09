@@ -21,13 +21,13 @@ services:
       - db
     restart: on-failure
 
-   gateway:
-     build: ./nginx
-     image: localhost/shopease-gateway:1.0
-     container_name: shopease-gateway
-     environment:
-       API_HOST: api
-     ports:
-       - "8080:80"
-     depends_on:
-       - api
+  gateway:
+    build: ./nginx
+    image: localhost/shopease-gateway:1.0
+    container_name: shopease-gateway
+    environment:
+      API_HOST: api
+    ports:
+      - "8080:80"
+    depends_on:
+      - api

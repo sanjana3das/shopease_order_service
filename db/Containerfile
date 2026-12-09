@@ -2,6 +2,6 @@ FROM docker.io/library/postgres:16-alpine
 
 LABEL app="shopease-order-db" version="1.0"
 
-COPY init.sql /docker-entrypoint.d/01-init.sql
+COPY --chmod=644  init.sql /docker-entrypoint-initdb.d/01-init.sql
 
 EXPOSE 5432
